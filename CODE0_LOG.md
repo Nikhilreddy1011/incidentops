@@ -28,3 +28,10 @@
 - **Bug found during testing:** On /incidents/new, both "Incidents" and "New Incident" were highlighted (pointed out during review of my screenshots), because NavLink matches by URL prefix
 - **Fix (manual):** Added the `end` prop to the Incidents NavLink for exact matching, the same approach Code0 had used for the Dashboard link
 - **Outcome:** Working dashboard and incident list connected to the backend
+
+### Task 6: Frontend — create/edit form, incident detail and timeline
+- **Asked Code0:** Build a shared create/edit form with validation, an incident detail page with status changes, edit/delete, and a timeline with add-update
+- **Plan review:** Before approving, I noticed the plan only treated 404 as "not found", but my backend returns 400 for malformed ids. I asked Code0 to handle both, and it updated the plan.
+- **I changed:** Added descriptive severity labels (P1 – Critical … P4 – Low) in a shared constants file used by both the form and the filters; the values sent to the API stay P1–P4
+- **I verified (browser):** Validation errors on empty submit; create → detail redirect; status changes add timeline entries and set resolvedAt; edit, delete with confirmation; /incidents/doesnotexist shows "Incident not found"
+- **Outcome:** Complete incident workflow in the UI

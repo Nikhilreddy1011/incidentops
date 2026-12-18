@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDebounce } from '../hooks/useDebounce.js';
+import { SEVERITY_OPTIONS } from '../constants/severity.js';
 
 function IncidentFilters({ onChange }) {
   const [status, setStatus] = useState('');
@@ -24,10 +25,11 @@ function IncidentFilters({ onChange }) {
 
       <select value={severity} onChange={(e) => setSeverity(e.target.value)}>
         <option value="">Any severity</option>
-        <option value="P1">P1</option>
-        <option value="P2">P2</option>
-        <option value="P3">P3</option>
-        <option value="P4">P4</option>
+        {SEVERITY_OPTIONS.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
       </select>
 
       <input

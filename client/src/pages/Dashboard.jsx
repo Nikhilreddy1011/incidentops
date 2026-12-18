@@ -1,15 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getStats } from '../api/incidents.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
+import { formatResolutionTime } from '../utils/formatMinutes.js';
 
 const SEVERITIES = ['P1', 'P2', 'P3', 'P4'];
-
-function formatResolutionTime(minutes) {
-  if (!minutes) return '—';
-  const hours = Math.floor(minutes / 60);
-  const mins = Math.round(minutes % 60);
-  return hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
-}
 
 function Dashboard() {
   const [stats, setStats] = useState(null);
