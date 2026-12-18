@@ -8,3 +8,9 @@
 - **It produced:** 6 endpoints (list with filters/search, get, create, update, delete, add timeline update), validation middleware and an error handler, registered in app.js. Code0 planned the work in 3 tasks and asked for approval before editing.
 - **I changed / verified:** Reviewed the plan before approving. Code0 committed to its own branch, so I squash-merged the changes onto main as a single commit. Checked that the error handler is registered after the routes and has 4 parameters.
 - **Outcome:** Working REST API under /api/incidents
+
+### Task 3: Debugging & hardening the API
+- **Asked Code0:** Fix four issues in the generated API — escape regex input in search, whitelist writable fields in create/update, hide internal error details on 500s, and add a JSON 404 handler for unknown routes
+- **How I found the issues:** Code review of the generated controller and error handler (using an additional AI reviewer), then confirmed each issue myself
+- **I verified (Thunder Client):** `GET /api/incidents?search=(` returns 200 with an empty list instead of crashing; sending `resolvedAt: "2020-01-01"` in a create request was ignored (resolvedAt was only set when the status changed to Resolved); `GET /api/xyz` returns a JSON 404 "Route not found"; invalid ids return 400 and missing incidents return 404
+- **Outcome:** Safer, more predictable API with consistent JSON error responses
