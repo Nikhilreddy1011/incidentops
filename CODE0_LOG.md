@@ -20,3 +20,11 @@
 - **It produced:** A single $facet aggregation pipeline running four sub-pipelines in one query, with zero defaults for missing groups, and registered the route before /:id
 - **I changed / verified:** Rounded the average resolution time to whole minutes; verified the counts in Thunder Client against the incidents I created; confirmed /stats isn't matched as an id
 - **Outcome:** One efficient endpoint powering the dashboard
+
+### Task 5: React frontend — routing, API client, dashboard and incident list
+- **Asked Code0:** Build the API client, routing with a navbar, a dashboard with stat cards, the incident list with filters, and severity badges
+- **It produced:** A 6-task plan, which I approved. Code0's lint check flagged issues, so it didn't commit; I reviewed the changes myself and moved them onto main.
+- **I verified (browser):** Dashboard stats match the /stats API response; the incident list loads with severity badges and local-time dates; placeholder pages route correctly
+- **Bug found during testing:** On /incidents/new, both "Incidents" and "New Incident" were highlighted (pointed out during review of my screenshots), because NavLink matches by URL prefix
+- **Fix (manual):** Added the `end` prop to the Incidents NavLink for exact matching, the same approach Code0 had used for the Dashboard link
+- **Outcome:** Working dashboard and incident list connected to the backend
