@@ -47,3 +47,8 @@ This log records how I used the Code0 VS Code extension during development: what
 - **Debugging:** The first run failed because mongodb-memory-server downloads a MongoDB binary on its first use (~2.5 min), exceeding the 30s setup timeout. The setup timeout was raised to 3 minutes; later runs use the cached binary.
 - **I verified:** Ran `npm test` myself; all 13 tests pass. Read through the stats test to confirm the expected numbers (a 90-minute resolution gives avgResolutionMinutes 90).
 - **Outcome:** Automated regression tests for the whole backend
+
+### Task 8: UI polish — status badges
+- **Asked Code0:** Add a StatusBadge component (Open = red, Investigating = amber, Resolved = green), reusing the SeverityBadge pattern
+- **I changed / verified:** Also renamed the browser tab title from the Vite default "client" to "IncidentOps"; checked the badges in the list and detail pages and that the colour updates when the status changes; lint passes
+- **Outcome:** The incident list is easier to scan at a glance

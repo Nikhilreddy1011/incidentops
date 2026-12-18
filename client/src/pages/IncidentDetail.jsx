@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { addUpdate, deleteIncident, getIncident, updateIncident } from '../api/incidents.js';
 import SeverityBadge from '../components/SeverityBadge.jsx';
+import StatusBadge from '../components/StatusBadge.jsx';
 import Timeline from '../components/Timeline.jsx';
 import { formatResolutionTime } from '../utils/formatMinutes.js';
 
@@ -145,6 +146,7 @@ function IncidentDetail() {
         </div>
         <div className="field-row">
           <span className="field-label">Status</span>
+          <StatusBadge status={incident.status} />
           <select value={incident.status} onChange={handleStatusChange} disabled={statusUpdating}>
             {STATUSES.map((status) => (
               <option key={status} value={status}>

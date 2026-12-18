@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { getIncidents } from '../api/incidents.js';
 import IncidentFilters from '../components/IncidentFilters.jsx';
 import SeverityBadge from '../components/SeverityBadge.jsx';
+import StatusBadge from '../components/StatusBadge.jsx';
 
 function IncidentList() {
   const [filters, setFilters] = useState({ status: '', severity: '', service: '', search: '' });
@@ -79,7 +80,9 @@ function IncidentList() {
                 <td>
                   <SeverityBadge severity={incident.severity} />
                 </td>
-                <td>{incident.status}</td>
+                <td>
+                  <StatusBadge status={incident.status} />
+                </td>
                 <td>{incident.owner || '—'}</td>
                 <td>{new Date(incident.createdAt).toLocaleString()}</td>
               </tr>
