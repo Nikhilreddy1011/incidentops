@@ -40,3 +40,10 @@ This log records how I used the Code0 VS Code extension during development: what
 - **I changed:** Added descriptive severity labels (P1 – Critical … P4 – Low) in a shared constants file used by both the form and the filters; the values sent to the API stay P1–P4
 - **I verified (browser):** Validation errors on empty submit; create → detail redirect; status changes add timeline entries and set resolvedAt; edit, delete with confirmation; /incidents/doesnotexist shows "Incident not found"
 - **Outcome:** Complete incident workflow in the UI
+
+### Task 7: Automated API tests (Jest + Supertest + mongodb-memory-server)
+- **Asked Code0:** Write integration tests for all API endpoints using an in-memory MongoDB, so tests never touch the real Atlas database
+- **It produced:** 13 tests covering create, validation errors, field whitelisting, filters, regex-safe search, 400 vs 404 ids, status changes with timeline entries, add update, delete, stats aggregation and the 404 route
+- **Debugging:** The first run failed because mongodb-memory-server downloads a MongoDB binary on its first use (~2.5 min), exceeding the 30s setup timeout. The setup timeout was raised to 3 minutes; later runs use the cached binary.
+- **I verified:** Ran `npm test` myself; all 13 tests pass. Read through the stats test to confirm the expected numbers (a 90-minute resolution gives avgResolutionMinutes 90).
+- **Outcome:** Automated regression tests for the whole backend
