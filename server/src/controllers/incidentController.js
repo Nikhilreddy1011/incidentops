@@ -39,6 +39,53 @@ async function getIncidents(req, res, next) {
   }
 }
 
+async function getStats(req, res, next) {
+  try {
+    const [result] = await Incident.aggregate([
+      {
+        $facet: {
+          total: [{ $count: 'count' }],
+          byStatus: [{ $group: { _id: '$status', count: { $sum: 1 } } }],
+          openBySeverity: [
+            { $match: { status: { $ne: 'Resolved' } } },
+            { $group: { _id: '$severity', count: { $sum: 1 } } },
+          ],
+          resolutionTime: [
+            { $match: { status: 'Resolved', resolvedAt: { $ne: null } } },
+            {
+              $project: {
+                minutes: { $divide: [{ $subtract: ['$resolvedAt', '$createdAt'] }, 60000] },
+              },
+            },
+            { $group: { _id: null, avgMinutes: { $avg: '$minutes' } } },
+          ],
+        },
+      },
+    ]);
+
+    const total = result.total[0]?.count || 0;
+
+    const byStatus = { Open: 0, Investigating: 0, Resolved: 0 };
+    for (const group of result.byStatus) {
+      byStatus[group._id] = group.count;
+    }
+
+    const openBySeverity = { P1: 0, P2: 0, P3: 0, P4: 0 };
+    for (const group of result.openBySeverity) {
+      openBySeverity[group._id] = group.count;
+    }
+
+    const avgResolutionMinutes = Math.round(result.resolutionTime[0]?.avgMinutes || 0);
+
+    res.json({
+      success: true,
+      data: { total, byStatus, openBySeverity, avgResolutionMinutes },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function getIncidentById(req, res, next) {
   try {
     const incident = await Incident.findById(req.params.id);
@@ -118,6 +165,7 @@ async function addUpdate(req, res, next) {
 
 module.exports = {
   getIncidents,
+  getStats,
   getIncidentById,
   createIncident,
   updateIncident,

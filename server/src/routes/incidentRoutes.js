@@ -1,6 +1,7 @@
 const express = require('express');
 const {
   getIncidents,
+  getStats,
   getIncidentById,
   createIncident,
   updateIncident,
@@ -16,6 +17,7 @@ const {
 const router = express.Router();
 
 router.get('/', getIncidents);
+router.get('/stats', getStats);
 router.get('/:id', getIncidentById);
 router.post('/', validateCreateIncident, createIncident);
 router.put('/:id', validateUpdateIncident, updateIncident);
