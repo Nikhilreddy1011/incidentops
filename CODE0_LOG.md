@@ -1,8 +1,13 @@
+# Code0 Usage Log
+
+This log records how I used the Code0 VS Code extension during development: what I asked, what it produced, what I changed or verified myself, and the outcome.
+
 ### Task 1: Incident data model
 - **Asked Code0:** Generate a Mongoose schema for incidents with severity/status enums and an embedded updates timeline
 - **It produced:** A working schema with a nested updateSchema, enums and timestamps
 - **I changed / verified:** Added custom validation messages, trimmed all text fields, added a maxlength on update messages, and added a compound index on status + severity for filtering. Verified Date.now is passed as a function reference.
 - **Outcome:** Final Incident model in server/src/models/Incident.js
+
 ### Task 2: Incident CRUD API
 - **Asked Code0:** Generate an Express controller, routes, express-validator middleware and a central error handler for the Incident model
 - **It produced:** 6 endpoints (list with filters/search, get, create, update, delete, add timeline update), validation middleware and an error handler, registered in app.js. Code0 planned the work in 3 tasks and asked for approval before editing.
@@ -31,7 +36,7 @@
 
 ### Task 6: Frontend — create/edit form, incident detail and timeline
 - **Asked Code0:** Build a shared create/edit form with validation, an incident detail page with status changes, edit/delete, and a timeline with add-update
-- **Plan review:** Before approving, I noticed the plan only treated 404 as "not found", but my backend returns 400 for malformed ids. I asked Code0 to handle both, and it updated the plan.
+- **Plan review:** Before approving, a review of the plan (pointed out by an additional AI reviewer) showed it only treated 404 as "not found", while my backend returns 400 for malformed ids. I confirmed this against my error handler and asked Code0 to handle both; it updated the plan.
 - **I changed:** Added descriptive severity labels (P1 – Critical … P4 – Low) in a shared constants file used by both the form and the filters; the values sent to the API stay P1–P4
 - **I verified (browser):** Validation errors on empty submit; create → detail redirect; status changes add timeline entries and set resolvedAt; edit, delete with confirmation; /incidents/doesnotexist shows "Incident not found"
 - **Outcome:** Complete incident workflow in the UI
